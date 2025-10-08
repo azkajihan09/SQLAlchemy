@@ -613,7 +613,7 @@ def main():
         urls_config = [
             {
                 'name': 'PA Amuntai - Artikel Utama',
-                'url': 'https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539',
+                'url': 'https://cctv.badilag.net/display/satker/5286815f5191dcb48f16722bbc9d9623',
                 'interval': 30
             }
         ]

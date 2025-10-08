@@ -58,3 +58,18 @@
 [2025-10-08 14:05:14] Dashboard monitoring dihentikan
 [2025-10-08 14:05:14] Menghentikan monitoring...
 [2025-10-08 14:05:14] Monitoring dihentikan
+[2025-10-08 14:06:30] === MEMULAI AUTO RELOAD BROWSER ===
+[2025-10-08 14:06:30] Mode: dashboard
+[2025-10-08 14:06:30] Monitoring 3 URL
+[2025-10-08 14:06:30] Membuka dashboard: C:\pyton\SQLAlchemy\monitoring_dashboard.html
+[2025-10-08 14:06:30] Dashboard telah dibuka di browser
+[2025-10-08 14:06:30] Tekan Ctrl+C untuk keluar
+[2025-10-08 14:21:18] Dashboard monitoring dihentikan
+[2025-10-08 14:21:18] Menghentikan monitoring...
+[2025-10-08 14:21:18] Monitoring dihentikan
+[2025-10-08 14:27:15] === MEMULAI AUTO RELOAD BROWSER ===
+[2025-10-08 14:27:15] Mode: dashboard
+[2025-10-08 14:27:15] Monitoring 3 URL
+[2025-10-08 14:27:15] Membuka dashboard: C:\pyton\SQLAlchemy\monitoring_dashboard.html
+[2025-10-08 14:27:16] Dashboard telah dibuka di browser
+[2025-10-08 14:27:16] Tekan Ctrl+C untuk keluar

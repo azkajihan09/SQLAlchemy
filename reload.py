@@ -122,7 +122,7 @@ def main():
     urls_to_monitor = [
         {
             'name': 'PA Amuntai - Artikel',
-            'url': 'https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539',
+            'url': 'https://cctv.badilag.net/display/satker/5286815f5191dcb48f16722bbc9d9623',
             'interval': 30  # reload setiap 30 detik
         },
         # Tambahkan URL lain jika diperlukan
@@ -147,7 +147,7 @@ def main():
 def simple_reload_multiple_windows():
     """Alternatif sederhana: buka multiple windows dan reload manual"""
     urls = [
-        'https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539',
+        'https://cctv.badilag.net/display/satker/5286815f5191dcb48f16722bbc9d9623',
         # Tambahkan URL lain di sini
     ]
     
