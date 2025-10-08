@@ -1,0 +1,12 @@
+🎯 Fitur Utama:
+✅ Auto reload otomatis dengan interval yang bisa diatur (default 30 detik)
+✅ Multiple URL monitoring - bisa monitor banyak website bersamaan
+✅ Dashboard interaktif dengan real-time statistics
+✅ Logging aktivitas dengan timestamp lengkap
+✅ Error handling dan retry mechanism
+✅ 3 mode operasi: Simple, Advanced, dan Selenium
+
+
+# Mode terbaik (RECOMMENDED)
+python reload_advanced.py
+# Pilih: 2 (Dashboard Mode)

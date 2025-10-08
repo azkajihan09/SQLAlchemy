@@ -1,0 +1,24 @@
+[2025-10-08 08:52:24] === MEMULAI AUTO RELOAD BROWSER ===
+[2025-10-08 08:52:24] Mode: dashboard
+[2025-10-08 08:52:24] Monitoring 1 URL
+[2025-10-08 08:52:24] Membuka dashboard: C:\pyton\SQLAlchemy\monitoring_dashboard.html
+[2025-10-08 08:52:25] Dashboard telah dibuka di browser
+[2025-10-08 08:52:25] Tekan Ctrl+C untuk keluar
+[2025-10-08 09:44:01] Dashboard monitoring dihentikan
+[2025-10-08 09:44:01] Menghentikan monitoring...
+[2025-10-08 09:44:01] Monitoring dihentikan
+[2025-10-08 09:44:21] === MEMULAI AUTO RELOAD BROWSER ===
+[2025-10-08 09:44:21] Mode: selenium
+[2025-10-08 09:44:21] Monitoring 1 URL
+[2025-10-08 09:44:21] Menginstall/mencari ChromeDriver...
+[2025-10-08 09:45:59] Menghentikan monitoring...
+[2025-10-08 09:45:59] Monitoring dihentikan
+[2025-10-08 09:47:42] === MEMULAI AUTO RELOAD BROWSER ===
+[2025-10-08 09:47:42] Mode: dashboard
+[2025-10-08 09:47:42] Monitoring 1 URL
+[2025-10-08 09:47:42] Membuka dashboard: C:\pyton\SQLAlchemy\monitoring_dashboard.html
+[2025-10-08 09:47:43] Dashboard telah dibuka di browser
+[2025-10-08 09:47:43] Tekan Ctrl+C untuk keluar
+[2025-10-08 09:48:30] Dashboard monitoring dihentikan
+[2025-10-08 09:48:30] Menghentikan monitoring...
+[2025-10-08 09:48:30] Monitoring dihentikan
