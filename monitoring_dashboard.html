@@ -137,7 +137,7 @@
                 <h3>📱 PA Amuntai - Artikel Monitoring</h3>
                 <div class="url-input-section" style="margin-bottom: 10px;">
                     <label style="display: block; font-size: 12px; margin-bottom: 5px;">URL:</label>
-                    <input type="url" id="urlInput0" value="https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539" 
+                    <input type="url" id="urlInput0" value="None" 
                            style="width: 70%; padding: 5px; border: none; border-radius: 3px; margin-right: 5px;">
                     <button onclick="changeUrl(0)" style="background: #2196F3;">Update</button>
                 </div>
@@ -147,11 +147,11 @@
                     <button onclick="toggleEditMode(0)" style="background: #FF9800;">Edit URL</button>
                     <span class="status" id="status0">Auto: ON (Setiap 30s)</span>
                 </div>
-                <iframe src="https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539" class="url-frame" id="frame0"></iframe>
+                <iframe src="None" class="url-frame" id="frame0"></iframe>
                 <div class="status">
                     Last refresh: <span id="lastRefresh0">-</span> | 
                     Count: <span id="count0">0</span> |
-                    Current URL: <span id="currentUrl0" style="font-size: 10px; word-break: break-all;">https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539</span>
+                    Current URL: <span id="currentUrl0" style="font-size: 10px; word-break: break-all;">None</span>
                 </div>
             </div>
             <div class="url-card">
@@ -179,7 +179,7 @@
                 <h3>📱 PA Amuntai - Berita Terbaru</h3>
                 <div class="url-input-section" style="margin-bottom: 10px;">
                     <label style="display: block; font-size: 12px; margin-bottom: 5px;">URL:</label>
-                    <input type="url" id="urlInput2" value="https://pa-amuntai.go.id/index.php?option=com_content&view=category&layout=blog&id=115&Itemid=539" 
+                    <input type="url" id="urlInput2" value="None" 
                            style="width: 70%; padding: 5px; border: none; border-radius: 3px; margin-right: 5px;">
                     <button onclick="changeUrl(2)" style="background: #2196F3;">Update</button>
                 </div>
@@ -189,11 +189,11 @@
                     <button onclick="toggleEditMode(2)" style="background: #FF9800;">Edit URL</button>
                     <span class="status" id="status2">Auto: ON (Setiap 45s)</span>
                 </div>
-                <iframe src="https://pa-amuntai.go.id/index.php?option=com_content&view=category&layout=blog&id=115&Itemid=539" class="url-frame" id="frame2"></iframe>
+                <iframe src="None" class="url-frame" id="frame2"></iframe>
                 <div class="status">
                     Last refresh: <span id="lastRefresh2">-</span> | 
                     Count: <span id="count2">0</span> |
-                    Current URL: <span id="currentUrl2" style="font-size: 10px; word-break: break-all;">https://pa-amuntai.go.id/index.php?option=com_content&view=category&layout=blog&id=115&Itemid=539</span>
+                    Current URL: <span id="currentUrl2" style="font-size: 10px; word-break: break-all;">None</span>
                 </div>
             </div>
         </div>
@@ -208,7 +208,7 @@
         // Initialize
         document.getElementById('startTime').textContent = startTime.toLocaleTimeString();
         
-        const configs = [{"name": "PA Amuntai - Artikel Monitoring", "url": "https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539", "interval": 30}, {"name": "PA Amuntai - Beranda", "url": "https://pa-amuntai.go.id/", "interval": 60}, {"name": "PA Amuntai - Berita Terbaru", "url": "https://pa-amuntai.go.id/index.php?option=com_content&view=category&layout=blog&id=115&Itemid=539", "interval": 45}];
+        const configs = [{"name": "PA Amuntai - Artikel Monitoring", "interval": 30}, {"name": "PA Amuntai - Beranda", "url": "https://pa-amuntai.go.id/", "interval": 60}, {"name": "PA Amuntai - Berita Terbaru", "interval": 45}];
         
         // Setup auto refresh untuk setiap frame
         configs.forEach((config, i) => {
