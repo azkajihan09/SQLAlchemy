@@ -216,6 +216,19 @@ class AdvancedBrowserReloader:
             font-size: 12px;
             opacity: 0.8;
         }
+        .url-input-section {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .url-input-section.active {
+            display: block;
+        }
+        input[type="url"] {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
     </style>
 </head>
 <body>
@@ -238,6 +251,32 @@ class AdvancedBrowserReloader:
                 <h3>🔄 Total Refresh</h3>
                 <div id="totalRefresh">0</div>
             </div>
+            <div class="stat-card">
+                <h3>➕ Tambah URL</h3>
+                <button onclick="showAddUrlForm()" style="width: 100%;">Add New URL</button>
+            </div>
+        </div>
+        
+        <!-- Add URL Form -->
+        <div id="addUrlForm" style="display: none; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+            <h3>➕ Tambah URL Baru</h3>
+            <div style="margin-bottom: 10px;">
+                <label style="display: block; margin-bottom: 5px;">Nama:</label>
+                <input type="text" id="newUrlName" placeholder="Contoh: PA Amuntai - Beranda" 
+                       style="width: 100%; padding: 8px; border: none; border-radius: 3px; color: #333;">
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label style="display: block; margin-bottom: 5px;">URL:</label>
+                <input type="url" id="newUrlAddress" placeholder="https://example.com" 
+                       style="width: 100%; padding: 8px; border: none; border-radius: 3px; color: #333;">
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label style="display: block; margin-bottom: 5px;">Interval (detik):</label>
+                <input type="number" id="newUrlInterval" value="30" min="5" max="300"
+                       style="width: 100px; padding: 8px; border: none; border-radius: 3px; color: #333;">
+            </div>
+            <button onclick="addNewUrl()" style="background: #4CAF50; margin-right: 10px;">Tambah</button>
+            <button onclick="hideAddUrlForm()" style="background: #f44336;">Batal</button>
         </div>
         
         <div class="url-grid">'''
@@ -250,15 +289,23 @@ class AdvancedBrowserReloader:
             html_content += f'''
             <div class="url-card">
                 <h3>📱 {name}</h3>
+                <div class="url-input-section" style="margin-bottom: 10px;">
+                    <label style="display: block; font-size: 12px; margin-bottom: 5px;">URL:</label>
+                    <input type="url" id="urlInput{i}" value="{url}" 
+                           style="width: 70%; padding: 5px; border: none; border-radius: 3px; margin-right: 5px;">
+                    <button onclick="changeUrl({i})" style="background: #2196F3;">Update</button>
+                </div>
                 <div class="controls">
                     <button onclick="refreshFrame({i})">Refresh Now</button>
                     <button onclick="toggleAutoRefresh({i})">Toggle Auto</button>
+                    <button onclick="toggleEditMode({i})" style="background: #FF9800;">Edit URL</button>
                     <span class="status" id="status{i}">Auto: ON (Setiap {interval}s)</span>
                 </div>
                 <iframe src="{url}" class="url-frame" id="frame{i}"></iframe>
                 <div class="status">
                     Last refresh: <span id="lastRefresh{i}">-</span> | 
-                    Count: <span id="count{i}">0</span>
+                    Count: <span id="count{i}">0</span> |
+                    Current URL: <span id="currentUrl{i}" style="font-size: 10px; word-break: break-all;">{url}</span>
                 </div>
             </div>'''
         
@@ -323,6 +370,43 @@ class AdvancedBrowserReloader:
             }
         }
         
+        function toggleEditMode(index) {
+            const editSection = document.querySelector(`#frame${index}`).parentNode.querySelector('.url-input-section');
+            editSection.classList.toggle('active');
+        }
+        
+        function changeUrl(index) {
+            const urlInput = document.getElementById('urlInput' + index);
+            const newUrl = urlInput.value.trim();
+            
+            if (newUrl && newUrl.startsWith('http')) {
+                const frame = document.getElementById('frame' + index);
+                const currentUrlSpan = document.getElementById('currentUrl' + index);
+                
+                // Update iframe source
+                frame.src = newUrl;
+                
+                // Update config
+                configs[index].url = newUrl;
+                
+                // Update display
+                currentUrlSpan.textContent = newUrl;
+                
+                // Reset counter
+                refreshCounts[index] = 0;
+                document.getElementById('count' + index).textContent = '0';
+                
+                // Hide edit section
+                const editSection = document.querySelector(`#frame${index}`).parentNode.querySelector('.url-input-section');
+                editSection.classList.remove('active');
+                
+                console.log(`URL changed for frame ${index}: ${newUrl}`);
+                alert(`URL berhasil diubah ke: ${newUrl.substring(0, 50)}...`);
+            } else {
+                alert('Masukkan URL yang valid (harus dimulai dengan http:// atau https://)');
+            }
+        }
+        
         // Update waktu setiap detik
         setInterval(() => {
             const now = new Date();
@@ -333,6 +417,118 @@ class AdvancedBrowserReloader:
             
             document.title = `Dashboard - Running ${hours}h ${minutes}m ${seconds}s`;
         }, 1000);
+        
+        function showAddUrlForm() {
+            document.getElementById('addUrlForm').style.display = 'block';
+        }
+        
+        function hideAddUrlForm() {
+            document.getElementById('addUrlForm').style.display = 'none';
+            // Clear form
+            document.getElementById('newUrlName').value = '';
+            document.getElementById('newUrlAddress').value = '';
+            document.getElementById('newUrlInterval').value = '30';
+        }
+        
+        function addNewUrl() {
+            const name = document.getElementById('newUrlName').value.trim();
+            const url = document.getElementById('newUrlAddress').value.trim();
+            const interval = parseInt(document.getElementById('newUrlInterval').value) || 30;
+            
+            if (!name || !url) {
+                alert('Nama dan URL harus diisi!');
+                return;
+            }
+            
+            if (!url.startsWith('http')) {
+                alert('URL harus dimulai dengan http:// atau https://');
+                return;
+            }
+            
+            // Add to configs
+            const newIndex = configs.length;
+            const newConfig = { name: name, url: url, interval: interval };
+            configs.push(newConfig);
+            
+            // Initialize tracking
+            refreshCounts[newIndex] = 0;
+            autoRefreshEnabled[newIndex] = true;
+            
+            // Create new card HTML
+            const urlGrid = document.querySelector('.url-grid');
+            const newCard = document.createElement('div');
+            newCard.className = 'url-card';
+            newCard.innerHTML = `
+                <h3>📱 ${name}</h3>
+                <div class="url-input-section">
+                    <label style="display: block; font-size: 12px; margin-bottom: 5px;">URL:</label>
+                    <input type="url" id="urlInput${newIndex}" value="${url}" 
+                           style="width: 70%; padding: 5px; border: none; border-radius: 3px; margin-right: 5px;">
+                    <button onclick="changeUrl(${newIndex})" style="background: #2196F3;">Update</button>
+                </div>
+                <div class="controls">
+                    <button onclick="refreshFrame(${newIndex})">Refresh Now</button>
+                    <button onclick="toggleAutoRefresh(${newIndex})">Toggle Auto</button>
+                    <button onclick="toggleEditMode(${newIndex})" style="background: #FF9800;">Edit URL</button>
+                    <button onclick="removeUrl(${newIndex})" style="background: #f44336;">Remove</button>
+                    <span class="status" id="status${newIndex}">Auto: ON (Setiap ${interval}s)</span>
+                </div>
+                <iframe src="${url}" class="url-frame" id="frame${newIndex}"></iframe>
+                <div class="status">
+                    Last refresh: <span id="lastRefresh${newIndex}">-</span> | 
+                    Count: <span id="count${newIndex}">0</span> |
+                    Current URL: <span id="currentUrl${newIndex}" style="font-size: 10px; word-break: break-all;">${url}</span>
+                </div>
+            `;
+            
+            urlGrid.appendChild(newCard);
+            
+            // Setup auto refresh for new URL
+            refreshIntervals[newIndex] = setInterval(() => {
+                if (autoRefreshEnabled[newIndex]) {
+                    refreshFrame(newIndex);
+                }
+            }, interval * 1000);
+            
+            // Update total count
+            document.getElementById('totalUrls').textContent = configs.length;
+            
+            // Hide form
+            hideAddUrlForm();
+            
+            console.log(`Added new URL: ${name} - ${url}`);
+            alert(`URL berhasil ditambahkan: ${name}`);
+        }
+        
+        function removeUrl(index) {
+            if (confirm(`Hapus URL: ${configs[index].name}?`)) {
+                // Clear interval
+                if (refreshIntervals[index]) {
+                    clearInterval(refreshIntervals[index]);
+                    delete refreshIntervals[index];
+                }
+                
+                // Remove from DOM
+                const frame = document.getElementById('frame' + index);
+                if (frame) {
+                    frame.parentNode.remove();
+                }
+                
+                // Remove from configs (mark as removed)
+                configs[index] = null;
+                
+                // Clean up tracking
+                delete refreshCounts[index];
+                delete autoRefreshEnabled[index];
+                
+                // Update total count
+                const activeCount = configs.filter(c => c !== null).length;
+                document.getElementById('totalUrls').textContent = activeCount;
+                
+                console.log(`Removed URL at index ${index}`);
+                alert('URL berhasil dihapus!');
+            }
+        }
     </script>
 </body>
 </html>'''
@@ -408,20 +604,21 @@ class AdvancedBrowserReloader:
         self.log_activity("Monitoring dihentikan")
 
 def main():
-    # Konfigurasi URL untuk monitoring
-    urls_config = [
-        {
-            'name': 'PA Amuntai - Artikel Utama',
-            'url': 'https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539',
-            'interval': 30
-        },
-        # Tambahkan URL lain jika diperlukan
-        # {
-        #     'name': 'PA Amuntai - Beranda',
-        #     'url': 'https://pa-amuntai.go.id/',
-        #     'interval': 60
-        # }
-    ]
+    # Load konfigurasi URL dari file terpisah
+    try:
+        from urls_config import urls_config, preset_urls
+        print(f"✅ Loaded {len(urls_config)} URLs dari urls_config.py")
+    except ImportError:
+        # Fallback ke konfigurasi default jika file tidak ada
+        urls_config = [
+            {
+                'name': 'PA Amuntai - Artikel Utama',
+                'url': 'https://pa-amuntai.go.id/index.php?option=com_content&view=article&id=16301:pa-amuntai-hadiri-monev-triwulan-iii-proyeksi-triwulan-iv-pa-se-kalimantan-selatan-tahun-2025&catid=115&Itemid=539',
+                'interval': 30
+            }
+        ]
+        preset_urls = []
+        print("⚠️ File urls_config.py tidak ditemukan, menggunakan konfigurasi default")
     
     reloader = AdvancedBrowserReloader()
     
